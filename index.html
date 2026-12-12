@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Флешкартки НМТ B2</title>
+<title>Флешкартки НМТ</title>
 <style>
 :root{--bg:#f6f4ee;--card:#fff;--ink:#1f2430;--mute:#6b7280;--line:#e3dfd3;--acc:#2f9e60;--acc2:#1f7a49;--warn:#d9534f;--chip:#ece8dc;--sh:0 6px 20px rgba(0,0,0,.08)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181d;--card:#1f242b;--ink:#eceff4;--mute:#9aa3b2;--line:#2c333d;--acc:#3fbf7a;--acc2:#2f9e60;--warn:#ef7a76;--chip:#2a313b;--sh:0 6px 20px rgba(0,0,0,.4)}}
@@ -48,7 +48,7 @@ ul.l{padding-left:18px;margin:6px 0}
 </head>
 <body>
 <div class="wrap">
-<h1>Флешкартки НМТ · ZNO Leader Plus B2</h1>
+<h1>Флешкартки НМТ · ZNO Leader</h1>
 <div class="sub">Слова зі всіх юнітів підручника. Обери юніт (або кілька) — картки й вправи візьмуть фрази тільки з нього.</div>
 <div class="chips" id="chips"></div>
 <div class="tabs"><button class="tab on" data-t="cards">Картки</button><button class="tab" data-t="ex">Вправи</button><button class="tab" data-t="set">Налаштування</button></div>
@@ -160,7 +160,7 @@ function drawPairs(){const x=exState,el=$('v-ex');const bd=x.boards[x.b];
  el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(!x.sel)return;const c=x.R[+b.dataset.r];if(c===x.sel){x.got.add(c.en);x.ok++;x.sel=null;if(x.got.size===bd.length){save();x.b++;x.L=null;if(x.b>=x.boards.length){x.done=true;x.total=x.ok+x.wrong.length}}drawEx()}else{if(!x.wrong.includes(x.sel.en))x.wrong.push(x.sel.en);b.classList.add('no');x.sel=null;setTimeout(drawEx,500)}})}
 /* ---- settings ---- */
 function drawSet(){loadVoices();const el=$('v-set');
- el.innerHTML='<div class="box"><b>Голос</b><select id="vs"><option value="">Авто (найприродніший)</option>'+voices.map(v=>'<option value="'+esc(v.name)+'" '+(S.voice===v.name?'selected':'')+'>'+(score(v)>=5?'★ ':'')+esc(v.name)+' ('+v.lang+')</option>').join('')+'</select><div class="row" style="margin-top:8px"><button class="btn" id="tv">Прослухати</button></div><div class="mute" style="margin-top:8px">На iPhone кращі голоси: Налаштування → Універсальний доступ → Промовлений вміст → Голоси → English → Enhanced / Premium.</div></div>'+
+ el.innerHTML='<div class="box"><b>Голос</b><select id="vs"><option value="">Авто (найприродніший)</option>'+voices.map(v=>'<option value="'+esc(v.name)+'" '+(S.voice===v.name?'selected':'')+'>'+(score(v)>=5?'★ ':'')+esc(v.name)+' ('+v.lang+')</option>').join('')+'</select><div class="row" style="margin-top:8px"><button class="btn" id="tv">Прослухати</button></div><div class="mute" style="margin-top:8px">Обери той, що тобі найбільше подобається.</div></div>'+
  '<div class="box"><b>Прогрес</b><div class="mute">Відкривай сторінку завжди в одному браузері (Safari або Chrome), а не в Telegram чи Instagram.</div><div class="row" style="margin:8px 0"><button class="btn" id="cp">Скопіювати код прогресу</button></div><textarea id="code" rows="3" placeholder="Встав код прогресу"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="rs">Відновити з коду</button><button class="btn bad" id="rz">Скинути прогрес</button></div><div class="mute" id="msg"></div></div>';
  $('vs').onchange=e=>{S.voice=e.target.value;save()};$('tv').onclick=()=>speak('Nice to meet you. How are you?');
  $('cp').onclick=()=>{const t=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('code').value=t;try{navigator.clipboard.writeText(t);$('msg').textContent='Код скопійовано.'}catch(e){$('code').select();$('msg').textContent='Скопіюй код вручну.'}};
